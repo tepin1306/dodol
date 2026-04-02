@@ -2,9 +2,9 @@ import { useEffect, useRef } from 'react';
 import './SocialFeed.css';
 
 const socialImages = [
-    { src: '/images/social-swing.png', alt: 'Bali swing adventure' },
-    { src: '/images/social-monkey.png', alt: 'Balinese monkey' },
-    { src: '/images/social-waterfall.png', alt: 'Bali waterfall' },
+    { src: '/images/dodol-durian.png', alt: 'Dodol Durian Premium' },
+    { src: '/images/production-process.png', alt: 'Proses pembuatan tradisional' },
+    { src: '/images/shop-front.png', alt: 'Toko Dodol Anugerah' },
 ];
 
 function SocialFeed() {
@@ -32,6 +32,7 @@ function SocialFeed() {
     return (
         <section className="social" id="social">
             <div className="social__container container">
+                <h2 className="social__title section-title">IKUTI KAMI</h2>
                 <div className="social__grid">
                     {socialImages.map((img, index) => (
                         <div
@@ -51,8 +52,8 @@ function SocialFeed() {
                         </div>
                     ))}
                 </div>
-                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="social__handle" id="social-handle">
-                    @DODOLBENGKEL
+                <a href="https://instagram.com/dodolpasarbengkel" target="_blank" rel="noopener noreferrer" className="social__handle" id="social-handle">
+                    @DODOLPASARBENGKEL
                 </a>
             </div>
         </section>

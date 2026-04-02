@@ -1,21 +1,25 @@
 import { useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
 import './Gallery.css';
 
 const galleryItems = [
     {
-        image: '/images/gallery-temple.png',
-        title: 'PROSES TRADISIONAL',
-        link: '#',
+        image: '/images/dodol-durian.png',
+        title: 'DODOL DURIAN',
+        subtitle: 'Unggulan',
+        link: '/varian/durian',
     },
     {
-        image: '/images/gallery-culture.png',
-        title: 'KEDAI KAMI',
-        link: '#',
+        image: '/images/dodol-pandan.png',
+        title: 'DODOL PANDAN',
+        subtitle: 'Segar Alami',
+        link: '/varian/pandan',
     },
     {
-        image: '/images/gallery-resort.png',
-        title: 'BERBAGAI VARIAN',
-        link: '#',
+        image: '/images/dodol-original.png',
+        title: 'DODOL ORIGINAL',
+        subtitle: 'Klasik Asli',
+        link: '/varian/original',
     },
 ];
 
@@ -44,7 +48,8 @@ function Gallery() {
     return (
         <section className="gallery" id="gallery">
             <div className="gallery__container container">
-                <h2 className="gallery__title section-title">PENGALAMAN RASA</h2>
+                <h2 className="gallery__title section-title">VARIAN DODOL KAMI</h2>
+                <p className="gallery__subtitle">Tiga varian rasa pilihan dengan harga terjangkau</p>
                 <div className="gallery__grid">
                     {galleryItems.map((item, index) => (
                         <div
@@ -57,9 +62,13 @@ function Gallery() {
                                 <img src={item.image} alt={item.title} loading="lazy" />
                                 <div className="gallery__card-overlay"></div>
                             </div>
-                            <a href={item.link} className="gallery__card-btn">
-                                {item.title}
-                            </a>
+                            <div className="gallery__card-info">
+                                <span className="gallery__card-subtitle">{item.subtitle}</span>
+                                <h3>{item.title}</h3>
+                            </div>
+                            <Link to={item.link} className="gallery__card-btn">
+                                LIHAT DETAIL
+                            </Link>
                         </div>
                     ))}
                 </div>

@@ -1,49 +1,68 @@
 /* ============================================
-   Social Feed Section Styles
+   SOCIAL FEED
    ============================================ */
 
 .social {
     padding: var(--section-padding);
-    background: var(--color-sage);
+    background: transparent;
+    position: relative;
+    z-index: 5;
+}
+
+.social__title {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 48px;
+    font-family: var(--font-serif);
+    color: var(--color-text-light);
 }
 
 .social__grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 30px;
-    margin-bottom: 48px;
+    gap: 32px;
 }
 
 .social__item {
     position: relative;
-    aspect-ratio: 1;
+    border-radius: var(--radius-lg);
     overflow: hidden;
-    border-radius: 4px;
+    aspect-ratio: 1;
     cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid rgba(229, 178, 89, 0.1);
+    transition: var(--transition-bounce);
+}
+
+.social__item:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-md);
+    border-color: rgba(229, 178, 89, 0.3);
 }
 
 .social__item img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.6s ease;
+    transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+    filter: brightness(0.9);
 }
 
 .social__item:hover img {
-    transform: scale(1.08);
+    transform: scale(1.1);
+    filter: brightness(1.05);
 }
 
 .social__item-overlay {
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(74, 84, 64, 0.5);
+    inset: 0;
+    background: linear-gradient(135deg, rgba(20, 13, 9, 0.6), rgba(10, 7, 5, 0.8));
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    opacity: 0;
     display: flex;
     align-items: center;
     justify-content: center;
-    opacity: 0;
     transition: opacity 0.4s ease;
 }
 
@@ -54,36 +73,59 @@
 .social__instagram-icon {
     width: 40px;
     height: 40px;
-    color: var(--color-white);
+    color: var(--color-accent);
+    transform: scale(0.8);
+    transition: var(--transition-bounce);
+}
+
+.social__item:hover .social__instagram-icon {
+    transform: scale(1);
 }
 
 .social__handle {
     display: block;
-    width: fit-content;
-    margin: 0 auto;
-    padding: 14px 40px;
-    border: 1.5px solid var(--color-olive);
-    color: var(--color-olive);
-    font-family: var(--font-sans);
-    font-size: 0.8rem;
-    font-weight: 500;
+    text-align: center;
+    margin-top: 40px;
+    font-size: 0.95rem;
+    font-weight: 700;
     letter-spacing: 0.15em;
-    border-radius: 50px;
-    transition: var(--transition-smooth);
+    color: var(--color-accent);
+    transition: var(--transition-fast);
+    font-family: var(--font-sans);
+    text-transform: uppercase;
 }
 
 .social__handle:hover {
-    background: var(--color-olive);
-    color: var(--color-white);
+    color: var(--color-accent-light);
     transform: translateY(-2px);
+    text-shadow: 0 0 10px rgba(229, 178, 89, 0.4);
 }
 
-/* Responsive */
+@media (max-width: 1024px) {
+    .social__grid {
+        gap: 20px;
+    }
+}
+
 @media (max-width: 768px) {
     .social__grid {
+        grid-template-columns: 1fr 1fr;
+    }
+    .social__item:last-child {
+        grid-column: span 2;
+        aspect-ratio: 2/1;
+    }
+    .social__title {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .social__grid {
         grid-template-columns: 1fr;
-        max-width: 400px;
-        margin: 0 auto 40px;
-        gap: 20px;
+    }
+    .social__item:last-child {
+        grid-column: span 1;
+        aspect-ratio: 1;
     }
 }

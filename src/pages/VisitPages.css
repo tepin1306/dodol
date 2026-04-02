@@ -102,7 +102,10 @@
 }
 
 .visit-page__cta-btn:hover {
-    background: var(--color-white);
+    background: rgba(30, 20, 14, 0.4);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(229, 178, 89, 0.1);
     color: var(--color-olive-dark);
     transform: translateY(-2px);
 }
@@ -281,7 +284,10 @@
 }
 
 .adventures-page__card {
-    background: var(--color-white);
+    background: rgba(30, 20, 14, 0.4);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(229, 178, 89, 0.1);
     border-radius: 8px;
     overflow: hidden;
     transition: var(--transition-smooth);

@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
 import './About.css';
 
 function About() {
@@ -15,7 +16,7 @@ function About() {
                     }
                 });
             },
-            { threshold: 0.2 }
+            { threshold: 0.15 }
         );
 
         if (sectionRef.current) observer.observe(sectionRef.current);
@@ -26,17 +27,26 @@ function About() {
         <section className="about" id="about" ref={sectionRef}>
             <div className="about__container">
                 <div className="about__image fade-in-left">
-                    <img src="/images/about-temple.png" alt="Balinese temple" loading="lazy" />
+                    <img src="/images/shop-front.png" alt="Toko Dodol Anugerah di Pasar Bengkel" loading="lazy" />
                 </div>
                 <div className="about__content fade-in-right">
-                    <h2 className="about__title section-title">TRADISI RASA SEJAK LAMA</h2>
+                    <span className="about__label">SEJAK 1980-AN</span>
+                    <h2 className="about__title section-title">TRADISI RASA WARISAN<br />GENERASI KE-4</h2>
                     <p className="about__text">
-                        Bukan kebetulan jika Pasar Bengkel, Perbaungan, dikenal sebagai pusat oleh-oleh dodol terbaik di Sumatera Utara. Tradisi pembuatan yang otentik, menggunakan kuali besar dan bahan-bahan pilihan, menjadikan dodol kami pilihan utama wisatawan.
+                        Pasar Bengkel, Perbaungan, dikenal sebagai pusat oleh-oleh dodol terbaik di Sumatera Utara. 
+                        Toko Dodol Anugerah hadir menjaga warisan rasa sejak nenek buyut, kini dikelola oleh Fadly 
+                        sebagai generasi ke-4/5 yang membawa tradisi ke era digital.
                     </p>
                     <p className="about__text">
-                        Kami mempertahankan resep asli turun-temurun, memastikan setiap gigitan memberikan perpaduan rasa manis dan tekstur kenyal yang pas. Dari proses pengadukan hingga pengemasan, semuanya dilakukan dengan penuh dedikasi.
+                        Proses pembuatan masih dilakukan secara tradisional — diaduk manual menggunakan kuali besar. 
+                        Produk kami telah <strong>bersertifikat Halal</strong> dan memiliki <strong>izin POM</strong>, 
+                        menjamin kualitas dan keamanan untuk Anda.
                     </p>
-                    <a href="#contact" className="about__cta">PELAJARI LEBIH LANJUT</a>
+                    <div className="about__badges">
+                        <span className="about__badge about__badge--halal">✓ Halal</span>
+                        <span className="about__badge about__badge--pom">✓ Izin POM</span>
+                    </div>
+                    <Link to="/tentang-kami" className="about__cta">PELAJARI LEBIH LANJUT</Link>
                 </div>
             </div>
         </section>

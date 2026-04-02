@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wireframe Laporan Proposal: Alur Pengguna (User Journey)</title>
+    <style>
+        body {
+            background-color: #f0f0f0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 40px;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 60px; /* Jarak antar tahap cukup jauh supaya mudah di-screenshot terpisah */
+        }
+
+        /* Teks Judul Tahapan */
+        .stage-title {
+            width: 100%;
+            max-width: 1024px;
+            font-size: 20px;
+            font-weight: bold;
+            text-transform: uppercase;
+            border-left: 5px solid #333;
+            padding-left: 15px;
+            margin-bottom: 20px;
+        }
+
+        /* --- BINGKAI BROWSER (UNTUK WEB) --- */
+        .browser-window {
+            width: 100%;
+            max-width: 1024px;
+            margin: 0 auto;
+            background-color: #fff;
+            border: 3px solid #333;
+            box-shadow: 10px 10px 0px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+        }
+        .browser-top { background-color: #333; height: 35px; display: flex; align-items: center; padding: 0 15px; }
+        .dots { display: flex; gap: 6px; }
+        .dot { width: 10px; height: 10px; border-radius: 50%; background-color: #fff; opacity: 0.5; }
+        .url-bar { background-color: #555; height: 18px; flex: 1; margin: 0 20px; border-radius: 8px; color: #ddd; font-size: 11px; display: flex; align-items: center; padding-left: 15px; font-family: monospace; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+        .page-content { padding: 30px 40px; display: flex; flex-direction: column; }
+
+        /* --- ELEMEN DASAR WIREFRAME --- */
+        .wire-box { border: 2px dashed #999; background-color: #f9f9f9; display: flex; justify-content: center; align-items: center; color: #666; font-weight: bold; text-transform: uppercase; font-size: 14px; text-align: center; box-sizing: border-box; padding: 20px; }
+        .text-line { height: 10px; background: #ddd; margin-bottom: 10px; border-radius: 2px;}
+        .text-line.short { width: 40%; }
+        .text-line.title { height: 24px; background: #ccc; width: 60%; margin-bottom: 20px; }
+        .btn-wire { border: 2px solid #333; padding: 10px 20px; text-align: center; font-weight: bold; display: inline-block; cursor: pointer; text-transform: uppercase; font-size: 12px; }
+        .section-header { text-align: center; margin: 40px 0 20px; }
+        .section-header.no-margin-top { margin-top: 0; }
+        .section-header h2 { display: inline-block; border-bottom: 3px solid #333; padding-bottom: 5px; margin: 0; text-transform: uppercase; font-size: 18px;}
+
+        /* Navbar Universal */
+        .navbar { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #eee; padding-bottom: 15px; margin-bottom: 30px; }
+        .nav-logo { font-size: 18px; font-weight: bold; letter-spacing: 1px; color: #333;}
+        .nav-links { display: flex; gap: 20px; font-weight: bold; color: #999; font-size: 14px; flex-wrap: wrap;}
+        .nav-links span.active { color: #333; border-bottom: 2px solid #333; }
+
+        /* Komponen Grid, Tabel & Card */
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+        .table-responsive { width: 100%; overflow-x: auto; margin-bottom: 30px; }
+        table { width: 100%; border-collapse: collapse; min-width: 400px; font-size: 13px;}
+        table.center-margin { margin: 0 auto; width: 80%; }
+        th, td { border: 2px solid #333; padding: 12px; text-align: center; }
+        th { background-color: #f0f0f0; }
+        td:first-child { text-align: left; font-weight: bold; }
+        
+        .card { border: 2px solid #333; padding: 15px; display: flex; flex-direction: column; position: relative; background: #fff;}
+        .card .wire-box { height: 160px; margin-bottom: 15px; border: 1px solid #999; }
+        .gram-options { display: flex; gap: 8px; margin-bottom: 15px; flex-wrap: wrap; }
+        .gram-btn { border: 1px solid #333; padding: 5px; flex: 1 1 auto; text-align: center; font-size: 11px; background: #eee;}
+        .gram-btn.active { background: #333; color: #fff; font-weight: bold;}
+
+        /* Layout Khusus */
+        .flex-row { display: flex; gap: 30px; align-items: center; margin-bottom: 40px; }
+        .flex-row.margin-s { margin-bottom: 20px; }
+        .flex-1 { flex: 1; }
+        .hero-img { height: 250px; }
+        .about-img { height: 150px; }
+
+        .tahap-3-container { display: flex; width: 100%; max-width: 1024px; gap: 40px; align-items: center; background: #fff; padding: 40px; border: 3px solid #333; box-shadow: 10px 10px 0px rgba(0,0,0,0.1); box-sizing: border-box; }
+        .tahap-3-arrow { font-size: 30px; font-weight:bold; color:#128C7E; }
+        .card-trigger { display:inline-block; border-color: #128C7E; border-width: 4px; text-align:left; width: 60%; box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+
+        /* --- BINGKAI WHATSAPP MOBILE --- */
+        .wa-mockup { width: 100%; max-width: 400px; height: 600px; background-color: #e5ddd5; border: 4px solid #333; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 10px 10px 0px rgba(0,0,0,0.1); position: relative; margin: 0 auto;}
+        .wa-top { background-color: #075E54; color: white; padding: 15px; display: flex; align-items: center; gap: 15px; }
+        .wa-back { font-size: 18px; font-weight: bold;}
+        .wa-avatar { width: 35px; height: 35px; background-color: #ccc; border-radius: 50%; flex-shrink: 0; }
+        .wa-contact-info { flex: 1; overflow: hidden; }
+        .wa-name { font-weight: bold; font-size: 14px; margin: 0 0 2px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;}
+        .wa-status { font-size: 10px; opacity: 0.8; margin: 0;}
+        .wa-chat-area { flex: 1; padding: 20px; display: flex; flex-direction: column; justify-content: flex-end; background-image: radial-gradient(circle, #f0e6da 1px, transparent 1px); background-size: 10px 10px; overflow-y: auto;}
+        .chat-bubble { background-color: #dcf8c6; padding: 12px; border-radius: 12px 0 12px 12px; max-width: 85%; align-self: flex-end; box-shadow: 1px 1px 3px rgba(0,0,0,0.1); border: 1px solid #c1eea0; margin-bottom: 10px; color: #111;}
+        .chat-bubble p { margin: 0 0 5px 0; font-size: 13px; line-height: 1.4; }
+        .chat-time { font-size: 10px; color: #777; text-align: right; display: block; }
+        .wa-input-area { background-color: #f0f0f0; padding: 10px; display: flex; gap: 10px; align-items: center; border-top: 1px solid #ccc; }
+        .wa-input-box { background-color: #fff; border: 1px solid #fff; border-radius: 20px; padding: 10px 15px; color: #999; font-size: 13px; flex: 1; }
+        .wa-send-btn { width: 35px; height: 35px; background-color: #128C7E; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; flex-shrink: 0; }
+
+        .footer-wire { border-top: 2px solid #ccc; padding-top: 20px; color: #888; text-align:center; font-size:12px; }
+        .footer-wire.margin-top { margin-top: 40px; }
+
+        /* =========================================
+           RESPONSIVE MEDIA QUERIES (MOBILE/WEB)
+           ========================================= */
+        @media (max-width: 768px) {
+            body { padding: 20px; gap: 40px; }
+            .stage-title { font-size: 16px; margin-bottom: 15px; }
+
+            .page-content { padding: 20px 15px; }
+            .navbar { flex-direction: column; align-items: flex-start; gap: 15px; padding-bottom: 20px; }
+            
+            .grid-3 { grid-template-columns: 1fr; }
+            .grid-2 { grid-template-columns: 1fr; }
+
+            .flex-row { flex-direction: column; align-items: stretch; gap: 20px; }
+            .hero-img { height: 200px; }
+            .about-img { height: 200px; order: -1; }
+
+            table.center-margin { width: 100%; }
+
+            .tahap-3-container { flex-direction: column; padding: 25px 20px; border-width: 2px; }
+            .tahap-3-arrow { transform: rotate(90deg); margin: 0; }
+            
+            .card-trigger { width: 100% !important; transform: none !important; }
+            .wa-mockup { height: 500px; transform: none !important; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- ============================================== -->
+    <!-- TAHAP 1: BERANDA (HOME) AWAL PENGUNJUNG MENGAKSES -->
+    <!-- ============================================== -->
+    <div class="stage-title">1. Tahap Awal: Pengunjung Mengakses Beranda (Home) Website</div>
+    <div class="browser-window">
+        <div class="browser-top">
+            <div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+            <div class="url-bar">https://www.dodolanugerah.com/</div>
+        </div>
+        <div class="page-content">
+            <div class="navbar">
+                <div class="nav-logo">[ LOGO | Dodol Anugerah ]</div>
+                <div class="nav-links">
+                    <span class="active">Beranda</span>
+                    <span>Tentang Kami</span>
+                    <span>Katalog</span>
+                    <span>Galeri</span>
+                </div>
+            </div>
+
+            <!-- Hero Section (Welcome) -->
+            <div class="flex-row">
+                <div class="flex-1">
+                    <div class="text-line title" style="width: 100%;"></div>
+                    <div class="text-line title" style="width: 70%;"></div><br>
+                    <div class="text-line"></div><div class="text-line"></div><div class="text-line short"></div>
+                    <div class="btn-wire" style="background:#333; color:#fff; border-color:#333;">Lihat Varian Dodol &rarr;</div>
+                </div>
+                <div class="wire-box hero-img flex-1">[ Gambar Utama / Hero Banner Dodol Lumer ]</div>
+            </div>
+
+            <!-- Singkat Tentang Kami -->
+            <div class="section-header no-margin-top"><h2>Tradisi Sejak Lama</h2></div>
+            <div class="flex-row margin-s">
+                <div class="wire-box about-img flex-1">[ Foto Dokumentasi Mengaduk Dodol ]</div>
+                <div class="flex-1">
+                    <div class="text-line"></div><div class="text-line"></div><div class="text-line"></div><div class="text-line"></div>
+                </div>
+            </div>
+            
+            <div class="footer-wire">© 2026 Toko Dodol Anugerah Pasar Bengkel</div>
+        </div>
+    </div>
+
+
+    <!-- ============================================== -->
+    <!-- TAHAP 2: MELIHAT KATALOG PRODUK -->
+    <!-- ============================================== -->
+    <div class="stage-title">2. Tahap Eksplorasi: Pengunjung Melihat Katalog Produk dan Harga</div>
+    <div class="browser-window">
+        <div class="browser-top">
+            <div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+            <div class="url-bar">https://www.dodolanugerah.com/katalog</div>
+        </div>
+        <div class="page-content">
+            <div class="navbar">
+                <div class="nav-logo">[ LOGO | Dodol Anugerah ]</div>
+                <div class="nav-links">
+                    <span>Beranda</span>
+                    <span>Tentang Kami</span>
+                    <span class="active">Katalog Produk</span>
+                    <span>Galeri</span>
+                </div>
+            </div>
+
+            <div class="section-header no-margin-top"><h2>Daftar Harga & Varian (2026)</h2></div>
+            
+            <div class="table-responsive">
+                <table class="center-margin">
+                    <tr>
+                        <th>Varian</th><th>150g</th><th>250g</th><th>500g</th><th>1 kg</th>
+                    </tr>
+                    <tr><td>Dodol Durian ⭐️</td><td>20.000</td><td>35.000</td><td>55.000</td><td>80.000</td></tr>
+                    <tr><td>Dodol Pandan</td><td>17.000</td><td>30.000</td><td>50.000</td><td>75.000</td></tr>
+                    <tr><td>Dodol Original</td><td>17.000</td><td>30.000</td><td>50.000</td><td>75.000</td></tr>
+                </table>
+            </div>
+
+            <div class="section-header"><h2>Silakan Pilih Produk</h2></div>
+            <div class="grid-3">
+                <!-- Varian Dodol Durian -->
+                <div class="card" style="border: 3px solid #666;">
+                    <span style="position:absolute; top:-12px; left:10px; background:#666; color:#fff; font-size:10px; padding:3px 8px;">PALING LARIS</span>
+                    <div class="wire-box">[ Foto Dodol Durian ]</div>
+                    <h3 style="margin:0 0 10px 0;">Dodol Durian Medan</h3>
+                    <div class="gram-options">
+                        <div class="gram-btn">150g</div><div class="gram-btn">250g</div><div class="gram-btn active">500g</div><div class="gram-btn">1kg</div>
+                    </div>
+                    <h2 style="margin:0 0 15px 0;">Rp 55.000</h2>
+                    <div class="btn-wire" style="background:#e6e6e6; width:100%; box-sizing:border-box;">[ WA ] Pesan Sekarang</div>
+                </div>
+
+                <div class="card" style="opacity: 0.7;">
+                    <div class="wire-box">[ Foto Dodol Pandan ]</div>
+                    <h3 style="margin:0 0 10px 0;">Dodol Pandan Asli</h3>
+                    <div class="gram-options">
+                        <div class="gram-btn active">150g</div><div class="gram-btn">250g</div><div class="gram-btn">500g</div><div class="gram-btn">1kg</div>
+                    </div>
+                    <h2 style="margin:0 0 15px 0;">Rp 17.000</h2>
+                    <div class="btn-wire" style="background:#e6e6e6; width:100%; box-sizing:border-box;">[ WA ] Pesan Sekarang</div>
+                </div>
+
+                <div class="card" style="opacity: 0.7;">
+                    <div class="wire-box">[ Foto Dodol Original ]</div>
+                    <h3 style="margin:0 0 10px 0;">Dodol Tradisional Asli</h3>
+                    <div class="gram-options">
+                        <div class="gram-btn active">150g</div><div class="gram-btn">250g</div><div class="gram-btn">500g</div><div class="gram-btn">1kg</div>
+                    </div>
+                    <h2 style="margin:0 0 15px 0;">Rp 17.000</h2>
+                    <div class="btn-wire" style="background:#e6e6e6; width:100%; box-sizing:border-box;">[ WA ] Pesan Sekarang</div>
+                </div>
+            </div>
+            <div class="footer-wire margin-top">© 2026 Toko Dodol Anugerah Pasar Bengkel</div>
+        </div>
+    </div>
+
+
+    <!-- ============================================== -->
+    <!-- TAHAP 3: MEMESAN VIA WHATSAPP -->
+    <!-- ============================================== -->
+    <div class="stage-title">3. Tahap Akhir (Konversi): Pelanggan Memesan Lewat WhatsApp</div>
+    
+    <div class="tahap-3-container">
+        
+        <!-- Pemicu dari Web -->
+        <div class="flex-1" style="text-align: center;">
+            <p style="font-weight:bold; font-size:16px; margin-bottom: 20px;">Berawal saat menekan tombol pemesanan<br>di layar katalog web...</p>
+            <div class="card card-trigger">
+                <div style="position:absolute; top:-15px; right:-15px; background:#128C7E; color:#fff; padding:5px 15px; border-radius:20px; font-weight:bold;">Klik Disini ✓</div>
+                <h3 style="margin:0 0 10px 0;">Dodol Durian Medan</h3>
+                <div class="gram-options">
+                    <div class="gram-btn" style="border-color:#ccc; color:#ccc;">150g</div>
+                    <div class="gram-btn" style="border-color:#ccc; color:#ccc;">250g</div>
+                    <div class="gram-btn active" style="background:#333; color:#fff;">500g</div>
+                </div>
+                <h2 style="margin:0 0 15px 0;">Rp 55.000</h2>
+                <div class="btn-wire" style="background:#128C7E; color:#fff; border-color:#075E54; width:100%; box-sizing:border-box;">[ WA ICON ] Pesan Sekarang</div>
+            </div>
+        </div>
+
+        <div class="tahap-3-arrow">&rarr;</div>
+
+        <!-- Terbuka di WhatsApp -->
+        <div class="flex-1" style="display:flex; flex-direction: column; align-items:center;">
+            <p style="font-weight:bold; font-size:16px; margin-bottom: 20px; text-align: center;">...membuka otomatis aplikasi WhatsApp pelanggan<br>dengan data pesanan yang sudah tercetak rapi!</p>
+            <div class="wa-mockup">
+                <div class="wa-top">
+                    <span class="wa-back">←</span>
+                    <div class="wa-avatar"></div>
+                    <div class="wa-contact-info">
+                        <h4 class="wa-name">Toko Dodol Anugerah</h4>
+                        <p class="wa-status">Pusat Layanan Pelanggan</p>
+                    </div>
+                </div>
+
+                <div class="wa-chat-area">
+                    <div class="chat-bubble">
+                        <p>Halo Admin Dodol Pasar Bengkel Anugerah, saya ingin memesan:</p>
+                        <p>
+                            📦 <b>Produk:</b> Dodol Durian Medan<br>
+                            ⚖️ <b>Ukuran:</b> 500g<br>
+                            💰 <b>Harga:</b> Rp 55.000
+                        </p>
+                        <p>Mohon ketersediaan barang serta estimasi ongkir. Terima kasih. 🙏</p>
+                        <span class="chat-time">14:05 PM ✓✓</span>
+                    </div>
+                </div>
+
+                <div class="wa-input-area">
+                    <span style="font-size:20px; color:#999;">☺</span>
+                    <div class="wa-input-box">Pesan Anda..</div>
+                    <div class="wa-send-btn">➤</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

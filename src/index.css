@@ -1,33 +1,76 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+
 /* ============================================
-   POVEDA - Travel Agency Design System
+   DODOL HIAS PASAR BENGKEL - Premium Identity
    ============================================ */
 
-/* CSS Custom Properties */
 :root {
-  /* Colors */
-  --color-olive: #8b5a2b; /* Brown base */
-  --color-olive-dark: #5c3a21; /* Dark brown */
-  --color-olive-light: #a67c52; /* Lighter brown / caramel */
-  --color-sage: #f4e8d8; /* Warm beige */
-  --color-sage-light: #fdfaf5; /* Lighter beige */
-  --color-sage-dark: #e0d0b8; /* Darker beige */
-  --color-white: #ffffff;
-  --color-off-white: #faf6f0;
-  --color-text-dark: #2a1c11; /* Dark brown text */
-  --color-text-light: #f0e6d2;
+  /* Colors - Ultra Premium Dark Theme */
+  --color-primary: #8C5329;
+  --color-primary-dark: #A66535;
+  --color-primary-light: #B87645;
+  --color-accent: #E5B259;
+  --color-accent-light: #F2CC85;
+  --color-accent-dark: #CC9940;
+  
+  --color-bg-dark: #0A0705;
+  --color-bg-rich: #140D09;
+  --color-bg-warm: #1E140E;
+  --color-bg-card: rgba(30, 20, 14, 0.6);
+  --color-bg-cream: #0A0705;
+  --color-bg-light: #140D09;
+  
+  --color-text-dark: #F7EDDF;
+  --color-text-medium: #E3D1BE;
+  --color-text-light: #FDF9F3;
+  --color-text-muted: #A69685;
+  
+  --color-green: #10B981;
+  --color-green-light: #34D399;
+  --color-gold: #FBBF24;
+  --color-durian: #F59E0B;
+  --color-pandan: #059669;
+  --color-original: #92400E;
+  
+  --color-halal: #059669;
+  --color-whatsapp: #25D366;
+  --color-whatsapp-dark: #128C7E;
+  
+  --color-white: #FFFFFF;
+  --color-off-white: #F9FAFB;
+  --color-border: rgba(229, 178, 89, 0.15);
+  --color-shadow: rgba(0, 0, 0, 0.4);
   
   /* Typography */
-  --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
-  --font-sans: 'Montserrat', 'Segoe UI', Tahoma, sans-serif;
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Outfit', 'Segoe UI', Tahoma, sans-serif;
+  --font-body: 'Plus Jakarta Sans', 'Inter', sans-serif;
   
   /* Spacing */
-  --section-padding: 100px 0;
-  --container-padding: 0 80px;
-  --container-max: 1400px;
+  --section-padding: 120px 0;
+  --container-padding: 0 5%;
+  --container-max: 1440px;
+  
+  /* Border Radius */
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-full: 9999px;
   
   /* Transitions */
-  --transition-smooth: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  --transition-fast: all 0.2s ease;
+  --transition-smooth: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+  --transition-fast: all 0.25s cubic-bezier(0.25, 1, 0.5, 1);
+  --transition-spring: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  --transition-bounce: all 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  
+  /* Shadows & Glows */
+  --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.4);
+  --shadow-xl: 0 32px 80px rgba(0, 0, 0, 0.5);
+  --shadow-glow: 0 0 40px rgba(229, 178, 89, 0.15);
+  --shadow-glow-strong: 0 0 60px rgba(229, 178, 89, 0.3);
 }
 
 /* Reset & Base */
@@ -42,16 +85,43 @@
 html {
   scroll-behavior: smooth;
   font-size: 16px;
+  overflow-x: hidden;
 }
 
 body {
-  font-family: var(--font-sans);
+  font-family: var(--font-body);
   color: var(--color-text-dark);
-  background-color: var(--color-sage);
+  background-color: var(--color-bg-cream);
   line-height: 1.6;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* Abstract Background Shapes */
+body::before {
+  content: '';
+  position: fixed;
+  top: -20%;
+  left: -10%;
+  width: 50vw;
+  height: 50vw;
+  background: radial-gradient(circle, rgba(140, 83, 41, 0.08) 0%, transparent 70%);
+  border-radius: 50%;
+  z-index: -1;
+  pointer-events: none;
+}
+body::after {
+  content: '';
+  position: fixed;
+  bottom: -20%;
+  right: -10%;
+  width: 60vw;
+  height: 60vw;
+  background: radial-gradient(circle, rgba(229, 178, 89, 0.05) 0%, transparent 60%);
+  border-radius: 50%;
+  z-index: -1;
+  pointer-events: none;
 }
 
 img {
@@ -77,7 +147,7 @@ button {
   font-family: inherit;
 }
 
-input {
+input, textarea, select {
   font-family: inherit;
   border: none;
   outline: none;
@@ -93,8 +163,70 @@ input {
 /* Section title style */
 .section-title {
   font-family: var(--font-serif);
-  font-weight: 400;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--color-primary-dark);
+}
+
+.section-subtitle {
+  font-family: var(--font-sans);
+  font-weight: 300;
+  color: var(--color-text-muted);
+  letter-spacing: 0.02em;
+}
+
+/* Badge styles */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 16px;
+  border-radius: 50px;
+  font-size: 0.75rem;
+  font-weight: 600;
   letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.badge--halal {
+  background: linear-gradient(135deg, var(--color-halal), #2E7D32);
+  color: var(--color-white);
+}
+
+.badge--gold {
+  background: linear-gradient(135deg, var(--color-accent-dark), var(--color-accent));
+  color: var(--color-white);
+}
+
+/* WhatsApp Floating Button */
+.wa-float {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--color-whatsapp);
+  color: var(--color-white);
+  padding: 14px 24px;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  box-shadow: 0 4px 24px rgba(37, 211, 102, 0.4);
+  transition: var(--transition-spring);
+  text-decoration: none;
+}
+
+.wa-float:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 8px 32px rgba(37, 211, 102, 0.5);
+}
+
+.wa-float svg {
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
 }
 
 /* Scroll animations */
@@ -131,21 +263,56 @@ input {
   transform: translateX(0);
 }
 
+.scale-in {
+  opacity: 0;
+  transform: scale(0.9);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.scale-in.visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Glassmorphism card */
+.glass-card {
+  background: rgba(30, 20, 14, 0.4);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(229, 178, 89, 0.12);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition-smooth);
+}
+.glass-card:hover {
+  background: rgba(30, 20, 14, 0.6);
+  border-color: rgba(229, 178, 89, 0.3);
+  box-shadow: var(--shadow-glow);
+  transform: translateY(-4px);
+}
+
 /* Responsive container */
 @media (max-width: 1200px) {
   :root {
-    --container-padding: 0 60px;
+    --container-padding: 0 48px;
   }
 }
 
 @media (max-width: 768px) {
   :root {
-    --container-padding: 0 24px;
+    --container-padding: 0 20px;
     --section-padding: 60px 0;
   }
 
   html {
-    font-size: 14px;
+    font-size: 15px;
+  }
+
+  .wa-float {
+    bottom: 20px;
+    right: 20px;
+    padding: 12px 18px;
+    font-size: 0.8rem;
   }
 }
 
@@ -153,5 +320,18 @@ input {
   :root {
     --container-padding: 0 16px;
     --section-padding: 48px 0;
+  }
+  
+  html {
+    font-size: 14px;
+  }
+
+  .wa-float span {
+    display: none;
+  }
+
+  .wa-float {
+    padding: 14px;
+    border-radius: 50%;
   }
 }
